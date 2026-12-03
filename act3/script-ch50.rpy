@@ -800,7 +800,7 @@ label sh_ch50:
 
         n "I knock gently on the door to Hanako's room, putting my ear to the door in an attempt to better pick up a reaction—any reaction—from inside. There is none, however."
         n "{vspace=30}That could mean two things: either Hanako's in there and she simply doesn't feel like replying, or she's not in her room right now."
-        n "{vspace=30}I notice that the nearby bathroom door is locked, but standing around waiting for the person inside to come out might get me a side eye from the dormkeeper."
+        n "I notice that the nearby bathroom door is locked, but standing around waiting for the person inside to come out might get me a side eye from the dormkeeper."
 
         play sound sfx_doorknock2
 
@@ -1094,36 +1094,45 @@ label sh_ch50:
 
         $ set_window_tint(TINT_HISAO)
 
-        play music music_daily fadein 4.0
         scene bg school_dormhisao_ss
+        with fadeslow
+
+        play music music_daily fadein 4.0
 
         "It sure is bright in my room."
-        "Blinking a few times against the sun, I yawn and open my eyes and look around the room; the room that'll only be my dorm room for a few more hours. Tonight, I'll sleep in my parental home again, far away from here. It'll be weird waking up there again."
+        "Blinking a few times against the sun, I yawn and open my eyes and look around the room—the room that'll only be my dorm room for a few more hours. Tonight, I'll sleep in my parental home again, far away from here. It'll be weird waking up there again."
         "I already packed my alarm clock yesterday and decided to leave the curtains open so I wouldn't oversleep."
         "Graduation ceremony will start around noon. I know from the days before that the exam results aren't posted until shortly before that time."
         "That's still at least 2 hours from now. I'm not going to put myself through the agonizing process of going there early and sitting there doing nothing. I'd rather do something to keep my mind off my test. Something like cleaning this room and packing the few things that are still lying around."
 
         scene black
-        with Dissolve(2.0)
+        with locationchange
 
-        "I get a quick bite in the kitchen downstairs, grab some cleaning supplies and start the process of cleaning this place. It's not something I usually enjoy doing, but this time I welcome the opportunity to keep my mind off things."
-        "Things like my exam results. Within a few hours I'll know what my upcoming year will be like. As well as Lilly's year. And..."
-        "...Hanako's year."
+        "I get a quick bite in the kitchen downstairs, grab some cleaning supplies, and start the process of cleaning this place. It's not something I usually enjoy doing, but this time, I welcome the opportunity to keep my mind off things."
+        "Things like my exam results. Within a few hours, I'll know what my upcoming year will be like. As well as Lilly's year. And..."
+        "...{w}Hanako's year."
 
-        scene bg school_dormhisao_ss
+        scene bg school_dormhisao_ss at truecenter:
+            zoom 1.02
+        with locationchange
 
         "Dusting my desk only does a moderately succesful job at keeping my thoughts away from what happened last night. I still feel bad about it, and it took a long time before I managed to fall asleep."
-        "I'm still not sure when the best time will be to talk to Hanako. Probably before we go to see our test results. Assuming Hanako's willing to come out of her room this time."
+        "I'm still not sure when the best time will be to talk to Hanako. Probably before we go to see our test results—assuming Hanako's willing to come out of her room this time."
+
+        stop music fadeout 2.0
 
         play sound sfx_doorknock
         queue sound sfx_dooropen
 
         "My thoughts are still on Hanako when I'm suddenly startled by a loud knock on the door, which flies open a second later."
 
-        play music music_kenji
+        show kenji neutral_close at offscreenleft
+        with None
 
-        show kenji neutral_close at tworight
-        with charaenter
+        show kenji at center
+        with charamovefastest
+
+        play music music_kenji fadein 4.0
 
         "Damn, this is one thing I'm not going to miss."
         ke "What's up, man!"
@@ -1135,13 +1144,13 @@ label sh_ch50:
         ke "Huh, you seem fine now, man. You don't look like a man ready to drop dead. Don't they, like, always clutch their heart and let out some guttural moan or something before falling to the floor?"
 
         show kenji neutral_close
-        with chchange
+        with charachangealways
         show kenji tsun_close
-        with chchange
+        with charachangealways
         show kenji neutral_close
-        with chchange
+        with charachangealways
 
-        "As if trying to stress his point, he presses a hand to his chest and lets out a loud 'HNNNNNNG' while gritting his teeth."
+        "As if trying to stress his point, he presses a hand to his chest and lets out a loud “HNNNNNNG” while gritting his teeth."
         hi "I don't think that's quite how it goes."
         ke "Whatever, man. Anyway, today's the big day. I showed them, didn't I? I've lived here rent free for more than long enough. If you take into account the rising cost of land, I think you could say I've won in the end."
 
@@ -1157,9 +1166,9 @@ label sh_ch50:
         show kenji neutral_close
         with chchange
 
-        ke "Sometimes, running is the greatest form of victory; like in the Olympics."
-
-        "I'm not in the mood to argue that point with him. Who's he kidding? Everyone knows the shot put is the best Olympic event, in any case."
+        ke "Sometimes, running is the greatest form of victory, like in the Olympics."
+        "I'm not in the mood to argue that point with him."
+        "Who's he kidding? Everyone knows the shot put is the best Olympic event, in any case."
         hi "So, what you're basically saying is, you won't miss it?"
         ke "Miss what?"
         hi "School, dummy."
@@ -1193,7 +1202,7 @@ label sh_ch50:
         show kenji tsun_close
         with chchange
 
-        ke "I don't have a phone. Not gonna get one either. I'm kinda scared of them. Not sure why. Maybe I was beaten with one in the past and can't remember."
+        ke "I don't have a phone. Not gonna get one, either. I'm kinda scared of them. Not sure why. Maybe I was beaten with one in the past and can't remember."
         "Right. I think I've heard that story before."
         hi "E-mail addresses then?"
         ke "I don't trust the internet. You shouldn't either, man. They're monitoring that shit. Every mail you've ever typed up is backed up and stored on one of their servers somewhere."
@@ -1206,43 +1215,57 @@ label sh_ch50:
 
         ke "How would I know that? Probably. Anyway, I have to start packing now. Take care of yourself, man."
 
-        show kenji happy_close at offscreenright
-        with charamove
+        show kenji happy_close at offscreenleft
+        with charamovefastest
+
         hide kenji
+        with None
+
         play sound sfx_doorslam
 
+        with vpunch
+
+        stop music fadeout 4.0
+
         "He gives me a saluting gesture and walks out, slamming the door shut behind him."
-        "'Take care of myself.' It's the first time I've heard him end a conversation like that. Usually, he parts ways with something like 'seeya.' 'I'll pay you back later, man.'"
+        "“Take care of myself.” It's the first time I've heard him end a conversation like that. Usually, he parts ways with something like “seeya”, or “I'll pay you back later, man.”"
         "I wonder if him saying goodbye here means he's not gonna attend the graduation ceremony. He might be more uncomfortable in crowds than Hanako. I could see myself ending up missing this guy even though he was a little annoying at times."
 
         play music music_daily fadein 4.0
 
-        "With Kenji gone, I resume my chores and finish cleaning and packing without further interruptions. There's probably no reason to carry all my stuff downstairs yet. Dad can probably help me with that when he and Mom arrive."
+        "With Kenji gone, I resume my chores and finish cleaning and packing without further interruptions."
+        "There's probably no reason to carry all my stuff downstairs yet. Dad can probably help me with that when he and Mom arrive."
 
         scene bg school_dormext_full
+        with locationchange
 
         "Realizing I still have a bit of time to spare, I decide to drop by the girls' dorm before going to check the notice board."
 
         scene bg school_girlsdormhall
-        pause 1.0
+        with locationchange
+
+        "When I reach the hallway leading to Hanako's and Lilly's rooms, I briefly consider knocking on Hanako's door before deciding to check up on Lilly first."
+        
         play sound sfx_doorknock2
         queue sound sfx_dooropen
+        
+        "When I knock on her door, I'm greeted by a face I haven't seen in a long time."
 
-        "When I reach the hallway leading to Hanako's and Lilly's rooms, I briefly consider knocking on Hanako's door before deciding to check up on Lilly first. When I knock on her door, I'm greeted by a face I haven't seen in a long time."
-
-        show akira basic_laugh at center
+        show akira basic_laugh
         with charaenter
 
         aki "Yo, graduate boy. Have you come to share some good news with us?"
-        hi "Hi Akira. It's been a long time since I've seen you. You're certainly here early."
+        hi "Hi, Akira. It's been a long time since I've seen you. You're certainly here early."
 
-        show akira basic_ending at center
+        # TODO Insert Akira dress outfit sprites
+
+        show akira basic_ending
         with charaenter
 
         "Lilly's sister flashes me her typical jovial grin. Her expression is familiar, but her outfit is not. This is the first time I've seen Akira wear a fancy blouse and a long skirt. It's a big difference from the business suit or sporty jeans I've seen her wear in the past."
         "It kinda makes sense that Akira would put on something relatively fancy for her sister's graduation, but it still takes some getting used to. Akira notices my staring and rolls her eyes."
 
-        show akira basic_boo at center
+        show akira basic_boo
         with chchange
 
         aki "I still prefer my jeans, but if I wore those during an occasion like this, Dad would probably first kill me and then himself. Anyway, my little sister here was commenting on my timing as well. I think my arrival actually woke her up."
@@ -1250,7 +1273,7 @@ label sh_ch50:
         scene bg school_dormlilly
         show lilly basic_sleepy at twoleft
         show akira basic_smile at tworight
-        with charaenter
+        with locationchange
 
         "She steps aside, and I walk into the room. Lilly's no longer wearing her pajamas, but she still looks rather sleepy. It appears I'm not the only one who had trouble falling asleep last night."
         hi "Good morning, Lilly. How are you feeling?"
@@ -1264,7 +1287,6 @@ label sh_ch50:
         with chchange
 
         "Akira snickers."
-
         aki "If it turns out you've flunked your test, Sis, I don't think Mom and Dad will be speaking another word of Japanese to you for a whole year."
 
         show lilly basic_weaksmile
@@ -1274,9 +1296,7 @@ label sh_ch50:
         "Lilly smiles weakly."
         li "At least it would be good practice."
         "I turn to Akira."
-
         hi "Speaking of which, are your parents here as well right now?"
-
         "Akira shakes her head."
 
         show lilly basic_smileclosed
@@ -1335,28 +1355,34 @@ label sh_ch50:
         "Lilly's expression clears up upon hearing her sister's suggestion."
         li "That's a good idea, Akira. I'm sure she'll be happy to see you again."
 
-        scene black
-        with Dissolve(2.0)
+        hide akira
+        with charaexit
+
         play sound sfx_dooropen
-        "Akira nods, opens the door and walks down the hallway while Lilly and I remain at a comfortable distance."
+
+        "Akira nods, opens the door, and walks down the hallway while Lilly and I remain at a comfortable distance."
+
         scene bg school_girlsdormhall
         show lilly cane_displeased at left
         show akira basic_cheerful at right:
             xzoom -1.0
+        with locationchange
 
         play sound sfx_doorknock2
 
         "As she reaches Hanako's door, Akira gives a few sharp raps on it."
-        aki "Yo Hanako! It's me. Are you up already?"
+        aki "Yo, Hanako! It's me. Are you up already?"
 
         show lilly cane_listen
         with chchange
+
         play sound sfx_doorknock2
 
         "Lilly and I both hold our breath, and I can see Lilly listening intently."
 
         show akira basic_ponder
         with chchange
+
         play sound sfx_doorknock2
 
         "But there doesn't seem to be a reaction. Akira briefly presses her ear to the door and then knocks again."
@@ -1372,7 +1398,8 @@ label sh_ch50:
 
         show akira basic_lost:
             xzoom 1.0
-        with chchange
+        with charachangealways
+
         show akira basic_distant at center
         with charamove
 
@@ -1390,7 +1417,7 @@ label sh_ch50:
         show akira basic_sweet
         with chchange
 
-        aki "Maybe we should just go and check the exam results. Some good news might lure her out there - assuming she's even inside. "
+        aki "Maybe we should just go and check the exam results. Some good news might lure her out there—assuming she's even inside."
 
         show lilly cane_sad
         with chchange
@@ -1408,29 +1435,27 @@ label sh_ch50:
 
         hi "You're right. Let's head for the notice board."
 
-        scene black
-        with Dissolve(2.0)
-
         if _in_replay:
             return
-
 
     label .s4:
 
         $ set_window_tint(TINT_HISAO)
 
-        play music music_daily fadein 4.0
         scene bg school_dormext_full
         show lilly cane_smileclosed at twoleft
         show akira basic_smile at tworight
-        with charaenter
+        with locationchange
+
+        if _in_replay:
+            play music music_daily fadein 4.0
 
         "We leave the girls' dorm and start making our way to the school building, making sure our pace matches Lilly's."
 
         scene bg school_gardens
         show lilly cane_smileclosed at twoleft
         show akira basic_smug at tworight
-        with charaenter
+        with locationchange
 
         "As we walk down the path to the building, Akira gives me a curious glance."
         aki "Hey Hisao, I suppose your parents will be here too today, won't they?"
@@ -1441,14 +1466,10 @@ label sh_ch50:
 
         "She grins."
         aki "I think I'd like to meet them. You know... to see if there are any similarities."
-
-        show lilly cane_cheerful
-        show akira basic_annoyed
-        with chchange
-
         hi "Heh, I had exactly the same train of thought when we met your parents."
 
         show lilly cane_giggle
+        show akira basic_annoyed
         with chchange
 
         aki "Uhh... I think I can do without having to hear your conclusions there."
@@ -1465,11 +1486,13 @@ label sh_ch50:
 
         "Akira gives a mock-indignant huff, but then switches her stare from me to the school building ahead."
 
+        play ambient sfx_crowd_outdoors fadein 1.0
+
         scene bg school_courtyard
         show crowd
         show lilly cane_smileclosed at twoleft
         show akira basic_smile at tworight
-        with charaenter
+        with locationchange
 
         aki "Wow, quite a few people there. Looks like we're not the only ones who are eager to see the test results."
         hi "Seriously."
@@ -1490,33 +1513,35 @@ label sh_ch50:
 
         scene bg school_examboard
         show crowd
+        with locationchange
 
-        "We join the chaotic mass in front of us and I struggle to catch a glimpse of the notifications hanging on the board. I notice that my heart's pounding in my throat right now. The moment of truth is probably mere seconds away. If only I can get a little closer."
-        "Taro" "Hey Nakai!"
+        "We join the chaotic mass in front of us and I struggle to catch a glimpse of the notifications hanging on the board."
 
-        nvl clear
-        nvl show dissolve
+        play sound sfx_heartfast
 
-        n "While I'm still in the process of making my way through the crowd of students and parents, I'm suddenly greeted by a voice coming from somewhere in front of me."
-        n "{vspace=30}I look in the direction of the voice and find myself face to face with a rather large guy whom I recognize as Taro Arai, the guy normally sitting behind me in class. Taro seems to have seen the results already as he's making his way through the crowd in the opposite direction with one hand, the other one hanging by his side. He has an excited smile on his face."
-
-        nvl clear
-        nvl hide dissolve
-
-        hi "Hi Arai. You seem to be in a good mood. Did you make it in?"
+        "I notice that my heart's pounding in my throat right now. The moment of truth is probably mere seconds away. If only I can get a little closer."
+        "Taro" "Hey, Nakai!"
+        "While I'm still in the process of making my way through the crowd of students and parents, I'm suddenly greeted by a voice coming from somewhere in front of me."
+        "I look in the direction of the voice and find myself face to face with a rather large guy whom I recognize as Taro Arai, the guy normally sitting behind me in class."
+        "Taro seems to have seen the results already as he's making his way through the crowd in the opposite direction with one hand, the other one hanging by his side. He has an excited smile on his face."
+        hi "Hi, Arai. You seem to be in a good mood. Did you make it in?"
         "Taro" "I totally did! Against all expectations. Man, spring break's gonna be so awesome now. I think I deserved it after all the cramming. I must have lost ten kilos over the last few months from all the stress. Heck, I barely ate this morning because I was so nervous."
         "If that's true, it isn't very noticable. Then again, he has plenty of reserves."
         hi "Congratulations. Really good work. I hope I can join in the celebrations soon. I'm on my way to see how I did."
         "Taro" "Would you like me to tell you?"
-        hi "Huh?"
 
+        stop music fadeout 2.0
+
+        hi "Huh?"
+        "He flashes me a broad grin."
+        "Taro" "I noticed your name on there while I was checking my results. Congratulations, man. You'll be a university student after today."
+        hi "W-wha...?"
+        "Taro" "You passed. Saw it myself just now."
+        hi "W-w-whoa..."
+
+        $ renpy.music.set_volume(0.3, delay=4.0, channel="ambient")
         play music music_romance fadein 4.0
 
-        "He flashes me a broad grin."
-        "Taro" "I noticed your name on there while I was checking my results. Congratulations man. You'll be a university student after today."
-        hi "W-Wha...?"
-        "Taro" "You passed. Saw it myself just now."
-        hi "W-W-Whoa..."
         "Time seems to slow down around me as the realization hits me."
         "A university student."
         "Me."
@@ -1526,10 +1551,9 @@ label sh_ch50:
         "Taro's enthusiastic pat on my shoulder brings me back to reality."
         "Taro" "How's it feel, man? Wait, don't answer. I already know."
         hi "I... hahaha... Wow, I can barely believe it... It's just..."
-        "Taro" "Hehe, I know how it feels. Kinda surreal, doesn't it?"
-        hi "Y-Yeah."
+        "Taro" "Hehe, I know how it feels. Kinda surreal, isn't it?"
+        hi "Y-yeah."
         "Taro" "Go ahead and see for yourself. I'm out of here. See you!"
-
         "He makes his way past me, and I slowly become aware of my surroundings again."
 
         show akira basic_laugh at tworight
@@ -1559,7 +1583,7 @@ label sh_ch50:
         with charaenter
 
         aki "Not needed, Sis. I've just checked and you're on there. Congratulations. Congratulations to both of you."
-        hi "Thanks, Akira. There's still one thing we need to check though."
+        hi "Thanks, Akira. There's still one thing we need to check, though."
 
         show lilly cane_listen
         show akira basic_angry
@@ -1571,7 +1595,9 @@ label sh_ch50:
         show akira basic_lost
         with chchange
 
-        stop music
+        $ renpy.music.set_volume(1.0, delay=3.0, channel="ambient")
+
+        stop music fadeout 3.0
 
         aki "That's not exactly what I mean. What I mean is that... uh..."
 
@@ -1580,16 +1606,17 @@ label sh_ch50:
 
         "I look at Akira and see a pained expression on her face."
 
-        play music music_sadness fadein 4.0
-
         show lilly cane_reminisce
         show akira basic_depressed
         with chchange
 
         aki "What I mean is... that I haven't seen Hanako's name on the list. She's not on there. Looks like she... didn't pass after all."
         hi "Hanako..."
-        li "N-No..."
-        "In one moment the rush, the happiness and euphoria I felt - all of them collapse as Akira's words sink in. What was the greatest achievement of my life just seconds ago now feels like a hollow victory."
+        li "N-no..."
+
+        play music music_sadness fadein 4.0
+
+        "In one moment the rush, the happiness and euphoria I felt—all of them collapse as Akira's words sink in. What was the greatest achievement of my life just seconds ago now feels like a hollow victory."
         "Lilly's expression has changed to one of horror, and she's slowly shaking her head as if she's unable to accept what she just heard."
 
         show lilly cane_sad
@@ -1600,17 +1627,18 @@ label sh_ch50:
         show akira basic_distant
         with chchange
 
-        aki "I did. I'm really sorry, Sis. This is a real shock to me too. I..."
+        aki "I did. I'm really sorry, Sis. This is a real shock to me, too. I..."
 
         show lilly back_sad
         show akira basic_resigned
         with chchange
 
+        li "No..."
+
         pause 0.5
+
         show lilly back_sad behind crowd at twoleft
         with chchange
-
-        li "No..."
 
         "With a look of despair on her face, Lilly starts pushing her way through the crowd, not even caring about the surprised reactions from those in front of her."
 
@@ -1642,19 +1670,22 @@ label sh_ch50:
         with chchange
 
         "...and again."
-
         "I'm close enough to read the list myself now and confirm that Akira didn't misread it. Lilly's and my names are on it, but Hanako's isn't. Despite the fact that the possibility was there all along, it still feels like an excruciatingly painful slap in the face."
 
         hide lilly
         with charaexit
-        show akira basic_angry_close at center
+
+        show akira basic_angry_close
+        with chchange
+
+        show akira at center
         with charamove
 
         "For a moment, I feel extremely frustrated. Hanako's already been through so much and deserved so much better than this. Then Akira gets my attention with a quick nudge."
         aki "There ain't much for us to do here anymore. Let's find ourselves a quiet spot to let this sink in."
 
         scene black
-        with Dissolve(2.0)
+        with locationchange
 
         "She beckons me to come along and gives Lilly, who only barely seems to be hanging onto her composure, a forceful tug on her sleeve."
         "Walking slightly faster than she usually would while walking with her sister, Akira guides the two of us away from the crowd and to a secluded spot in the school's gardens."
@@ -1663,19 +1694,19 @@ label sh_ch50:
         scene bg school_gardens2
         show akira basic_resigned_close at tworight
         show lilly cane_concerned_close at twoleft
-        with charaenter
+        with locationchange
 
         aki "I feel really bad for her. After she passed the Center Test, I seriously thought she'd clear this one no problem."
 
         show lilly cane_cry_close
         with chchange
 
-        li "T-This..."
+        li "T-this..."
         "Lilly looks completely crushed at this latest development. She's squeezing her eyes shut in a futile attempt to hold back her tears."
-        li "This w-wasn't supposed to happen, Akira. S-She did so w-well before. B-Before..."
+        li "This w-wasn't supposed to happen, Akira. S-she did so w-well before. B-before..."
 
         show akira basic_wistful_close at center
-        with charamove
+        with Dissolvemove(1.0)
 
         "Akira steps forward and gently takes Lilly in her arms. Unlike the savage hug she gave Lilly after she heard about her succesfully passing the entrance exams, this embrace is tender, almost motherly."
         "Even though I know that Lilly and her sister are very close, it still feels a bit strange seeing the usually unrefined Akira comfort her sister in this way."
@@ -1685,20 +1716,19 @@ label sh_ch50:
 
         li "A-Akira..."
         aki "Yes, Lilly?"
-        li "W-When I made that p-phone call to Mother, telling her that I was s-staying here in Japan, Hanako was there with me... g-giving me her support."
-        li "W-We promised then and there that we would graduate together. We were going to f-face the challenges of university together too. And now... *sniff* Now what?"
+        li "W-when I made that p-phone call to Mother, telling her that I was s-staying here in Japan, Hanako was there with me... g-giving me her support."
+        li "W-we promised then and there that we would graduate together. We were going to f-face the challenges of university together too. And now... {i}*sniff*{/i} Now what?"
 
         show akira basic_sad_close
-        with chchange
+        with charachangealways
 
-        show akira basic_sad_close at tworight
+        show akira at tworight
         with charamove
 
         show akira basic_sad
-        with chchange
+        with charadistant
 
         "Akira gives her sister a comforting pat on the back and then lets go."
-
         aki "Now what? Good question. That's probably up to Hanako. As rotten as this news is, at least the uncertainty is gone now. Now we can determine what to do next. Hanako will have to do the same. Maybe we can help her make a decision... If she's going to let us. Only one way to find out."
 
         show lilly cane_cry_close
@@ -1713,13 +1743,13 @@ label sh_ch50:
         "Lilly gives a weak nod and takes a hold of her sister's sleeve as a sign that she's ready to go."
 
         scene bg school_dormext_full
-        play ambient sfx_phonering loop
         show akira basic_lost at tworight
         show lilly cane_reminisce at twoleft
-        with charaenter
+        with locationchange
+
+        play ambient sfx_phonering loop
 
         "Just as we reach the entrance to the girls' dorm, Lilly's phone suddenly starts ringing. With an unsure look, she shows the display to Akira."
-
         li "Akira, is that...?"
         aki "Nope, just Mom and Dad. They're probably wondering where the hell we are, what with the ceremony and all."
 
@@ -1740,13 +1770,15 @@ label sh_ch50:
         li "...alright then."
 
         stop ambient
+
         scene bg school_girlsdormhall
+        with locationchange
 
         "We hurry inside, and while Lilly enters one of the bathrooms to make herself more presentable, I move along to the hallway leading to Lilly's and Hanako's room."
 
         play sound sfx_doorknock
 
-        "I give a loud knock on the door and press my ear to it, hoping to pick up a sound on the other side. A surprised cry, shuffling or any other sign of life."
+        "I give a loud knock on the door and press my ear to it, hoping to pick up a sound on the other side. A surprised cry, shuffling, or any other sign of life."
         "Nothing."
         "I'm getting kind of worried."
         "I wonder if Hanako has been expecting this. If she had a blackout or something during the entrance exams, she must have known all along how this was going to turn out ever since exam season ended."
@@ -1766,7 +1798,6 @@ label sh_ch50:
         with charaenter
 
         "We turn around and notice a familiar figure walking down the hallway."
-
         hi "Miss Takawa."
         "Lilly and I do a quick bow in unison. The old lady gives us a careful look-over."
 
@@ -1782,7 +1813,6 @@ label sh_ch50:
 
         hi "Yes, we have."
         ta "Could I have a little talk with the two of you? It will not take long."
-
         hi "Uh... Sure?"
         ta "I'd rather not talk here. Let's go to the common room downstairs."
 
@@ -1792,13 +1822,13 @@ label sh_ch50:
         with charaenter
 
         "A bit puzzled, Lilly and I follow Miss Takawa downstairs where we take a seat at one of the tables. The old therapist folds her hands and gives us a sympathizing look."
-
-        ta "The last time the three of us sat together like this, I expressed the hope that our next talk would be under more uplifting circumstances. It appears that fate decided otherwise. I still hope you don't mind if I extend my well-wishes to the two of you. You have done very well. Congratulations."
+        ta "The last time the three of us sat together like this, I expressed the hope that our next talk would be under more uplifting circumstances. It appears that fate decided otherwise."
+        ta "I still hope you don't mind if I extend my well-wishes to the two of you. You have done very well. Congratulations."
 
         show lilly basic_reminisce_close
         with chchange
 
-        li "T-Thank you. But Hanako..."
+        li "T-thank you. But Hanako..."
 
         show takawa worried_close
         with chchange
@@ -1827,8 +1857,7 @@ label sh_ch50:
         with chchange
 
         ta "I believe that there is a right time for everything, but now is not the right time for you to visit Miss Ikezawa."
-
-        li "E-Excuse me?"
+        li "E-excuse me?"
 
         show lilly basic_reminisce_close
         show takawa serious_close
@@ -1866,7 +1895,6 @@ label sh_ch50:
 
         hi "Do you realize how horrible that sounds? You make it sound like it's okay for Hanako to miss the ceremony because there are no people coming here today specifically for her."
         hi "She doesn't have a father and mother sitting there to watch her graduate, so she has less priority? Are you saying that she can be missed?"
-
         "Hanako's therapist shakes her head and lets out a tired sigh."
 
         show lilly basic_sad_close
@@ -1925,8 +1953,8 @@ label sh_ch50:
         show lilly basic_displeased_close
         with chchange
 
-        ta "Please go now and attend the ceremony. Try to feel proud of your achievements, and know that Miss Ikezawa is proud of you too. Say goodbye to the people you wish to say goodbye to, and then please come back here. Hmmm, if you meet Miss Inoue there, please ask her to accompany you."
-        ta "I'll be here when you get back. That's a promise."
+        ta "Please go now and attend the ceremony. Try to feel proud of your achievements, and know that Miss Ikezawa is proud of you too. Say goodbye to the people you wish to say goodbye to, and then please come back here."
+        ta "Hmmm, if you meet Miss Inoue there, please ask her to accompany you. I'll be here when you get back. That's a promise."
 
         show takawa sweet
         show akira basic_wistful
@@ -1950,8 +1978,10 @@ label sh_ch50:
         "Something about the look in her eyes gave me a really uneasy feeling."
         "Let's hope the ceremony isn't going to get drawn out for too long."
 
+        stop music fadeout 3.0
+
         scene black
-        with Dissolve(2.0)
+        with endchapter
 
         if _in_replay:
             return

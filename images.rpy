@@ -130,6 +130,7 @@ init 1 python:
     sh_sprites("lilly", ["basic_cheerful", "basic_sad", "basic_satisfied", "cane_cry", "cane_offended_cas", "cane_offended", "cane_sad_cas", "cane_sad", "cane_satisfied_cas"])
     sh_sprites("lilly", ["displeased", "emb", "overjoyed", "veryemb"], poses=["basic", "cane"], outfits=["cas"])
     sh_sprites("lilly", ["cheerful", "concerned", "cry", "displeased", "giggle", "listen", "mad", "oops", "planned", "pout", "offended", "reminisce", "sad", "satisfied", "sleepy", "smile", "smileclosed", "surprised", "weaksmile"], poses=["basic", "cane"], outfits=["sum"])
+    sh_sprites("lilly", ["sad"], poses=["back"])
     sh_sprites("lilly", ["behind_smileclosed_nak", "behind_giggle_nak", "behind_concerned_nak"], nude_if=lambda name: True)
     sh_sprites("misha", ["sign_sad_cas", "suspicious", "weaksmile"], poses=["", "perky"])
     sh_sprites("misha", ["weaksmileshort"], poses=["perky"], outfits=["cas"])
@@ -189,7 +190,7 @@ init 1 python:
 
     sh_bgs("inverness", ["shore", "street", "pubdoor", "pubback", "pubbilliards", "field", "culloden", "tree"])
     sh_bgs("satou", ["patio", "entrance", "entrance_blur", "grounds", "livingroom", "livingroom_ni", "masterbed_ni", "stairs", "stairs_blur", "guestroom", "kitchen", "kitchen_ni", "bathroom", "bathroom_ni", "bathroom_blur_ni", "study", "study_blur", "changingroom", "guestroom_blur", "guestroom_ni", "guest2"])
-    sh_bgs("school", ["dormcommon", "dormkitchen", "dormnaomi", "firstaidclass", "gymext", "gymint_exam", "hallway4", "newspaper", "office", "staircase3", "teacherlounge", "therapist", "therapist_blur1", "therapist_blur2"])
+    sh_bgs("school", ["dormcommon", "dormkitchen", "dormnaomi", "examboard", "firstaidclass", "gymext", "gymint_exam", "hallway4", "newspaper", "office", "staircase3", "teacherlounge", "therapist", "therapist_blur1", "therapist_blur2"])
     sh_bgs("hok", ["field_ni", "houseext_ni", "bedroom", "newspaper"])
     sh_bgs("arcade", ["airhockey", "fightgame", "shooter", "floor", "crane", "bike"])
     sh_bgs("city", ["coffeeshop", "karokebooth"])

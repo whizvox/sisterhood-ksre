@@ -138,7 +138,7 @@ class CompositeTransformation(ImageTransformation):
             y = layer[1]
             toppath = layer[2]
             with Image.open(resolve_path(toppath)) as topimg:
-                img.paste(topimg, (x, y), topimg.convert("RGBA"))
+                img.alpha_composite(topimg, (x, y))
                 # seems to work better with images with fuzzy alpha outlines
                 #img.alpha_composite(topimg.convert("RGBA"), (x, y))
         return img
@@ -518,6 +518,9 @@ IMAGES: list[tuple[str, str, list[ImageTransformation]]] = [
     ("sprites/hanako/hanako_emb_smile_sum_clip.png",        "sprites/hanako/close/hanako_emb_smile_sum_clip_close.png",     [upscale(), resize(targetwidth=707), crop(0, 215, 707, 1296)]),
     ("sprites/hanako/hanako_emb_timid_sum.png",             "sprites/hanako/close/hanako_emb_timid_sum_close.png",          [upscale(), resize(targetwidth=707), crop(0, 215, 707, 1296)]),
     ("sprites/hanako/hanako_emb_timid_sum_clip.png",        "sprites/hanako/close/hanako_emb_timid_sum_clip_close.png",     [upscale(), resize(targetwidth=707), crop(0, 215, 707, 1296)]),
+    ("@Sprites/Hanako/Parts/gown worry_blush close base.png",   "sprites/hanagown/close/hanagown_distant_messy_close.png",      [CompositeTransformation([(0, 0, "@Sprites/Hanako/Parts/gown distant close.png")])]),
+    ("@Sprites/Hanako/Parts/gown worry_blush close base.png",   "sprites/hanagown/close/hanagown_normal_messy_close.png",       [CompositeTransformation([(0, 0, "@Sprites/Hanako/Parts/gown normal close.png")])]),
+    ("@Sprites/Hanako/Parts/gown worry_blush close base.png",   "sprites/hanagown/close/hanagown_remorseful_messy_close.png",   [CompositeTransformation([(0, 0, "@Sprites/Hanako/Parts/gown remorseful close.png")])]),
     ## lilly
     ("sprites/lilly/lilly_basic_listen_sum.png",        "sprites/lilly/close/lilly_basic_listen_sum_close.png",     [upscale(), resize(targetwidth=797), crop(0, 124, 797, 1204)]),
     ("sprites/lilly/lilly_basic_planned_sum.png",       "sprites/lilly/close/lilly_basic_planned_sum_close.png",    [upscale(), resize(targetwidth=797), crop(0, 124, 797, 1204)]),
