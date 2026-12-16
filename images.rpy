@@ -127,7 +127,7 @@ init 1 python:
     sh_sprites("hanako", ["downmeek", "downsad", "downsmile", "downtimid", "meek", "smile", "timid"], poses=["emb"], outfits=["cas_nohat"])
     sh_sprites("hanako", ["strainmessy", "worrymessy", "determinedmessy", "downdeterminedmessy", "downsadcrymessy", "downsadmessy", "downtimidmessy", "sadmessy", "timidmessy"], poses=["defarms", "emb"])
     sh_sprites("kenji", ["happy", "neutral", "tsun", "worried"], outfits=["gym"])
-    sh_sprites("lilly", ["basic_cheerful", "basic_sad", "basic_satisfied", "cane_cry", "cane_offended_cas", "cane_offended", "cane_sad_cas", "cane_sad", "cane_satisfied_cas"])
+    sh_sprites("lilly", ["basic_angrycryhands", "basic_concernedhands", "basic_cheerful", "basic_offendedhands", "basic_sad", "basic_satisfied", "cane_cry", "cane_offended_cas", "cane_offended", "cane_sad_cas", "cane_sad", "cane_satisfied_cas", "cane_tearedup"])
     sh_sprites("lilly", ["displeased", "emb", "overjoyed", "veryemb"], poses=["basic", "cane"], outfits=["cas"])
     sh_sprites("lilly", ["cheerful", "concerned", "cry", "displeased", "giggle", "listen", "mad", "oops", "planned", "pout", "offended", "reminisce", "sad", "satisfied", "sleepy", "smile", "smileclosed", "surprised", "weaksmile"], poses=["basic", "cane"], outfits=["sum"])
     sh_sprites("lilly", ["sad"], poses=["back"])

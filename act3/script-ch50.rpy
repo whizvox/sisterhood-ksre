@@ -1642,7 +1642,10 @@ label sh_ch50:
 
         "With a look of despair on her face, Lilly starts pushing her way through the crowd, not even caring about the surprised reactions from those in front of her."
 
-        show akira basic_resigned behind crowd at right
+        show akira behind crowd
+        with charachangealways
+
+        show akira at right
         with charamove
 
         "Akira and I do our best to follow as closely behind her as we can, with Akira muttering a few apologies to people nearby."
@@ -1675,11 +1678,14 @@ label sh_ch50:
         hide lilly
         with charaexit
 
-        show akira basic_angry_close
+        show akira basic_angry
         with chchange
 
         show akira at center
         with charamove
+
+        show akira basic_angry_close
+        with characlose
 
         "For a moment, I feel extremely frustrated. Hanako's already been through so much and deserved so much better than this. Then Akira gets my attention with a quick nudge."
         aki "There ain't much for us to do here anymore. Let's find ourselves a quiet spot to let this sink in."
@@ -1688,13 +1694,25 @@ label sh_ch50:
         with locationchange
 
         "She beckons me to come along and gives Lilly, who only barely seems to be hanging onto her composure, a forceful tug on her sleeve."
-        "Walking slightly faster than she usually would while walking with her sister, Akira guides the two of us away from the crowd and to a secluded spot in the school's gardens."
-        "All along, Lilly is walking alongside us in what almost seems to be a daze. When we reach a spot where nobody else is near, Akira lets go of her sister's sleeve and sighs deeply."
+        "Walking slightly faster than she usually would while walking with her sister, Akira guides the two of us away from the crowd and to a secluded spot in the school's gardens. All along, Lilly is walking alongside us in what almost seems to be a daze."
+
+        $ _sh_mus_pos = renpy.music.get_pos("ambient")
+
+        stop ambient fadeout 1.0
+
+        $ renpy.music.set_audio_filter("sound", renpy.audio.filter.Lowpass(2400))
+
+        play sound f"<from {_sh_mus_pos}>{sfx_crowd_outdoors}" volume 0.3 fadein 1.0 loop
+
 
         scene bg school_gardens2
+        with locationchange
+
+        "When we reach a spot where nobody else is near, Akira lets go of her sister's sleeve and sighs deeply."
+
         show akira basic_resigned_close at tworight
         show lilly cane_concerned_close at twoleft
-        with locationchange
+        with charaenter
 
         aki "I feel really bad for her. After she passed the Center Test, I seriously thought she'd clear this one no problem."
 
@@ -1725,9 +1743,6 @@ label sh_ch50:
         show akira at tworight
         with charamove
 
-        show akira basic_sad
-        with charadistant
-
         "Akira gives her sister a comforting pat on the back and then lets go."
         aki "Now what? Good question. That's probably up to Hanako. As rotten as this news is, at least the uncertainty is gone now. Now we can determine what to do next. Hanako will have to do the same. Maybe we can help her make a decision... If she's going to let us. Only one way to find out."
 
@@ -1736,18 +1751,21 @@ label sh_ch50:
 
         li "I wonder if I can even face her after this. If it hadn't been for me..."
 
-        show akira basic_pissed
+        show akira basic_pissed_close
         with chchange
 
         aki "This is no time to be thinking about that, Sis. Let's go back to the dorms. If she's in there, we'll find a way to get her out of her room. We'll have to hurry though. The graduation ceremony will be starting soon, and we'd better be there."
         "Lilly gives a weak nod and takes a hold of her sister's sleeve as a sign that she's ready to go."
+
+        stop sound fadeout 2.0
+        $ renpy.music.set_audio_filter("sound", None)
 
         scene bg school_dormext_full
         show akira basic_lost at tworight
         show lilly cane_reminisce at twoleft
         with locationchange
 
-        play ambient sfx_phonering loop
+        play ambient sfx_phonering
 
         "Just as we reach the entrance to the girls' dorm, Lilly's phone suddenly starts ringing. With an unsure look, she shows the display to Akira."
         li "Akira, is that...?"
@@ -1774,7 +1792,7 @@ label sh_ch50:
         scene bg school_girlsdormhall
         with locationchange
 
-        "We hurry inside, and while Lilly enters one of the bathrooms to make herself more presentable, I move along to the hallway leading to Lilly's and Hanako's room."
+        "We hurry inside, and while Lilly enters one of the bathrooms to make herself more presentable, I move along to the hallway leading to Lilly's and Hanako's rooms."
 
         play sound sfx_doorknock
 
@@ -1816,10 +1834,14 @@ label sh_ch50:
         hi "Uh... Sure?"
         ta "I'd rather not talk here. Let's go to the common room downstairs."
 
-        scene bg school_dormcommonroom
-        show lilly basic_displeased_close at left
-        show takawa sweet_close at center
-        with charaenter
+        stop music fadeout 4.0
+
+        scene bg school_dormcommon
+        show lilly basic_displeased_close at twoleft
+        show takawa sweet_close at tworight
+        with locationchange
+
+        queue music music_drama fadein 3.0
 
         "A bit puzzled, Lilly and I follow Miss Takawa downstairs where we take a seat at one of the tables. The old therapist folds her hands and gives us a sympathizing look."
         ta "The last time the three of us sat together like this, I expressed the hope that our next talk would be under more uplifting circumstances. It appears that fate decided otherwise."
@@ -1859,7 +1881,6 @@ label sh_ch50:
         ta "I believe that there is a right time for everything, but now is not the right time for you to visit Miss Ikezawa."
         li "E-excuse me?"
 
-        show lilly basic_reminisce_close
         show takawa serious_close
         with chchange
 
@@ -1885,7 +1906,7 @@ label sh_ch50:
         show takawa calculating_close
         with chchange
 
-        ta "Out there in the gymnasium are a father and a mother waiting for their son to take part in the ceremony and take his diploma. I imagine your parents to be here as well, Miss Satou. And your sister too if that young lady standing near the building's entrance is related to you."
+        ta "Out there in the gymnasium are a father and a mother waiting for their son to take part in the ceremony and take his diploma. I imagine your parents to be here as well, Miss Satou. And your sister too, if that young lady standing near the building's entrance is related to you."
         ta "These people came here to see you stand there and participate in the ceremony that marks the end of your high school days. If your chairs were to remain empty, how do you think they would feel? They'd feel terrible, I'd imagine. Please take that into consideration."
         "Yeah, Mom and Dad will be expecting me to be there. They came all this way for that specific purpose, but..."
         "I grit my teeth as a realization hits me."
@@ -1908,6 +1929,10 @@ label sh_ch50:
         with chchange
 
         "Voice" "I think she's right, you know."
+
+        show lilly at left
+        show takawa at center
+        with charamove
 
         show akira basic_depressed at right
         with charaenter
@@ -1955,13 +1980,13 @@ label sh_ch50:
 
         ta "Please go now and attend the ceremony. Try to feel proud of your achievements, and know that Miss Ikezawa is proud of you too. Say goodbye to the people you wish to say goodbye to, and then please come back here."
         ta "Hmmm, if you meet Miss Inoue there, please ask her to accompany you. I'll be here when you get back. That's a promise."
-
-        show takawa sweet
-        show akira basic_wistful
-        show lilly cane_listen
-        with chchange
-
         hi "...okay then."
+
+        show takawa sweet at twoleft
+        show lilly cane_listen at tworight
+        show akira basic_wistful
+        with charadistant
+
         "We get up as well, and Lilly takes hold of Akira's sleeve."
         li "Until after the ceremony then, Miss Takawa."
         hi "Yes. Until then."
@@ -1974,6 +1999,10 @@ label sh_ch50:
         with chchange
 
         "As Lilly and Akira hurry along towards the exit, I take one glance back. I notice Miss Takawa is staring at the staircase leading to the upper floor with a strange look on her face."
+
+        scene black
+        with locationchange
+
         "I rush to catch up with the Satou sisters, but as we walk towards the gymnasium as fast as Lilly can manage, I think back on Miss Takawa again."
         "Something about the look in her eyes gave me a really uneasy feeling."
         "Let's hope the ceremony isn't going to get drawn out for too long."
