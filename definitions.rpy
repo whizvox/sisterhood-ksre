@@ -188,6 +188,9 @@ init:
             (_("Found Out"), "sh_ch50.s2", _("Hisao discusses Hanako's situation with Lilly."), "hisao"),
             (_("Preparations"), "sh_ch50.s3", _("Hisao says goodbye to Kenji and prepares for the graduation ceremony."), "hisao"),
             (_("Hollow Victory"), "sh_ch50.s4", _("Hisao's time at Yamaku ends on a painful note."), "hisao"),
+            (_("An Empty Room"), "sh_ch51.s1", _("Yumi hands Hanako's handmade gifts over to her friends."), "yumi"),
+            (_("Meet the Parents"), "sh_ch51.s2", _("Yumi invites the Satous to her office for a little talk."), "yumi"),
+            (_("Derailed"), "sh_ch51.s3", _("Yumi's day comes to an unexpected conclusion."), "yumi"),
         ])
     ]
 
@@ -246,6 +249,13 @@ init:
     define him = Character(_("Mom"), who_color="#ffffff", screen="say_sh")
     define yui = Character(_("Yuichi"), who_color="#b37b7b", screen="say_sh")
     define my = Character(_("Miyagi"), who_color="#ffffff", screen="say_sh")
+
+    define tay = Character(_("Yumi"), kind=ta)
+    define hin = Character(_("Mr. Nakai"), kind=hi)
+    define lis = Character(_("Ms. Satou"), kind=li)
+    define nai = Character(_("Ms. Inoue"), kind=na)
+    define kas = Character(_("Mrs. Satou"), kind=ka)
+    define hys = Character(_("Mr. Satou"), kind=hy)
 
     # unknown characters
     define ta_ = Character(_("Old woman"), kind=ta)
