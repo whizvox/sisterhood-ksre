@@ -200,6 +200,7 @@ init:
     define TINT_HANAKO = "#897CBF"
     define TINT_LILLY = "#fffc60"
     define TINT_AKIRA = "#c56060"
+    define TINT_YUMI = "#f3ccff"
     define TINT_UNKNOWN = "#8d8d8d"
 
     # FONTS

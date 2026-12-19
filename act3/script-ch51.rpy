@@ -3,28 +3,31 @@ label sh_ch51:
 
         $ set_window_tint(TINT_YUMI)
 
-        scene bg school_dormhanakoempty
+        scene bg school_dormhanako_empty
         with locationchange
 
         play music music_moonlight fadein 4.0
 
         tay "The ceremony should be over by now."
-        "Having checked my watch, I walk up to the room's door and open it, so when Mister Nakai and Miss Satou return here, they'll know that it's okay to enter. Hopefully they've been able to find Miss Inoue as well. That would be convenient."
+
+        play sound sfx_dooropen
+
+        "Having checked my watch, I walk up to the room's door and open it, so when Mister Nakai and Miss Satou return here, they'll know that it's okay to enter. Hopefully, they've been able to find Miss Inoue as well. That would be convenient."
 
         nvl clear
         nvl show dissolve
 
         n "My gaze once again wanders around the room. I've worked here for nearly two years now, and I've been Miss Hanako's therapist for equally as long, but this is the first time I've actually been in her room."
         n "{vspace=30}The one time she was in such a bad shape that I deemed it best to accompany her here—the day Mister Nakai got hospitalized—we parted ways at the door."
-        n "This was her own little sanctum, and she had the habit of locking herself up here whenever she felt distressed. That was sometimes a little frustrating since it also sometimes caused her to miss appointments, but I've never considered asking the dormkeeper to let me in here."
+        n "This was her own little sanctum, and she had the habit of locking herself up here whenever she felt distressed. That was sometimes a little frustrating, since it also sometimes caused her to miss appointments, but I've never considered asking the dormkeeper to let me in here."
         n "For a person who had no place to call home except for this little room, violating its sanctity would have been a fatal breach of trust."
 
         nvl clear
 
         n "Despite this place having been the closest thing she's had to a place to call her own, I don't think she ever really decorated it accordingly. From what I've heard, it's always remained very bare bones. Miss Satou's room may actually have been easier on the eyes, ironically enough."
-        n "I've always been curious as to why. It's not due to the lack of preferences. During one session, I gave her a few catalogues and asked her to come up with decorating advice for a girl around her age."
+        n "I've always been curious as to why. It's not due to the lack of preferences. During one session, I gave her a few catalogs and asked her to come up with decorating advice for a girl around her age."
         n "She knew it was a test of some sort, but still went along with it, and the result might have been one of the girliest rooms one could imagine. She obviously had very specific tastes, yet when I asked if she'd consider dressing up her own room a little, she said she wasn't interested."
-        n "Maybe she saw no reason to make a place homey that she knew she was going to lose when her time here ran out."
+        n "{vspace=60}Maybe she saw no reason to make a place homey that she knew she was going to lose when her time here ran out."
 
         nvl hide dissolve
 
@@ -32,16 +35,19 @@ label sh_ch51:
         lis "Hisao, do you see her anywhere?"
         hin "Not yet, Lilly, but she said she'd be here."
         "Voice" "Didn't you guys say that Hanako wasn't out of her room yet when you left?"
-        "I recognize two of the voices as the ones belonging to Mister Nakai and Miss Satou. The third one is unfamiliar to me. It must meant that Miss Inoue is tagging along too. That's good."
+        "I recognize two of the voices as the ones belonging to Mister Nakai and Miss Satou. The third one is unfamiliar to me. It must mean that Miss Inoue is tagging along too. That's good."
         hin "That's right. Why?"
         "Voice" "Because I can see that her door's open."
         hin "That's strange. There have been times when Hanako has kept her door unlocked, but she's never kept it open as far as I remember. Let's go see."
         "Well, I suppose this is it. I get up from the desk chair I was sitting on and turn towards the door."
-        nai "Hey Hanako, are you th...?"
+
+        show naomi basic_neutral_close at offscreenright
+        with None
 
         show naomi basic_shock_close at right
-        with charaenter
+        with { "master": Dissolvemove(1.0) }
 
+        nai "Hey Hanako, are you th...?"
         "A girl with distinctive bleached hair comes walking into the room and lets out a shocked gasp."
         nai "WHAT THE HECK?"
 
@@ -68,7 +74,7 @@ label sh_ch51:
 
         lis "Neither is anything else? What do you mean?"
 
-        show naomi basic_sad_close
+        show naomi basic_concern_close
         show hisao basic_worry_uni_close
         with chchange
 
@@ -83,7 +89,7 @@ label sh_ch51:
         lis "Already left? But... When? Why? And... Where?"
         tay "Please take a seat on the bed."
 
-        show hisao cross_annoy_uni_close
+        show hisao cross_frown_uni_close
         with chchange
 
         "I sit down on the desk chair again, and the three graduates hesitantly sit down across from me. Mister Nakai has a scolding expression on his face."
@@ -130,14 +136,14 @@ label sh_ch51:
         lis "Did she tell you why she was leaving or where she was headed?"
         tay "She wouldn't tell me where she was planning to go, if she even knew herself. She did tell me about her motivation, which was along the lines of... hmmm... No longer wanting to be a burden on others."
 
-        show naomi basic_sad_close
+        show naomi basic_concern_close
         show lilly cane_tearedup_close
         show hisao basic_worry_uni_close
         with chchange
 
         "The hurt look on their faces is particularly excruciating to watch. Miss Satou in particular looks crushed. When she answers, I have to strain to hear it."
-        lis "But... she... isn't. Why did she have to do this?"
-        tay "I wasn't very fond of her plan myself and spent some time trying to talk her out of it. Unfortunately without much success."
+        lis "{slowtype}But... she... isn't. Why did she have to do this?"
+        tay "I wasn't very fond of her plan myself and spent some time trying to talk her out of it. Unfortunately, without much success."
         tay "I did make a quick phone call to the school administration in order to ask about your exam results, and she seemed relieved when I told her that both of you passed."
         tay "It didn't convince her to remain on the school grounds for today, but I think you nevertheless took a load off her shoulders."
 
@@ -167,7 +173,7 @@ label sh_ch51:
         hin "Even though after today she won't be a client of yours any longer?"
         tay "That doesn't really make a difference. I wouldn't be able to do my job any longer if the rest of my clients were to believe that my confidentiality only lasts until graduation."
 
-        show naomi basic_annoy_close
+        show naomi basic_annoyed_close
         show lilly cane_reminisce_close
         with chchange
 
@@ -189,20 +195,52 @@ label sh_ch51:
         nai "Huh? Hey, she's right. There's something under here."
         "Mister Nakai and Miss Inoue get on their hands and knees and reach under the bed. Moments later, they pull out what was hidden there."
 
-        show flower_arrangement with displayitemshow
+        show flower_arrangement_1:
+            truecenter
+            xalign 0.0 ypos 0.7 alpha 0.0
+            ease 1.0 ypos 0.5 alpha 1.0
         
+        pause 0.5
+
+        show flower_arrangement_2:
+            truecenter
+            ypos 0.3 alpha 0.0
+            ease 1.0 ypos 0.5 alpha 1.0
+
+        pause 0.5
+
+        show flower_arrangement_3:
+            truecenter
+            xalign 1.0 ypos 0.7 alpha 0.0
+            ease 1.0 ypos 0.5 alpha 1.0
+
         pause 1.0
 
-        show flower_arrangement with displayitem
+        show flower_arrangement_1:
+            truecenter
+            xalign 0.0 ypos 0.5 alpha 1.0
+        show flower_arrangement_2:
+            truecenter
+            ypos 0.5 alpha 1.0
+        show flower_arrangement_3:
+            truecenter
+            xalign 1.0 ypos 0.5 alpha 1.0
 
         "Three beautiful flower arrangements, each of them with a small card attached. The one with the card printed in Braille looks rather odd, the flowers' colors not really complementing each other well like the other two do."
         "When Miss Hanako was making that one, I wondered what her reasoning behind it was. But when taking it to her room, I noticed that it was much more fragrant than the others. It must have been made specifically with Miss Satou's blindness in mind."
 
-        show flower_arrangement with displayitemhide
+        show flower_arrangement_1:
+            ease 1.0 ypos 0.7 alpha 0.0
+        show flower_arrangement_2:
+            ease 1.0 ypos 0.3 alpha 0.0
+        show flower_arrangement_3:
+            ease 1.0 ypos 0.7 alpha 0.0
 
         pause 1.0
 
-        hide flower_arrangement with None
+        hide flower_arrangement_1
+        hide flower_arrangement_2
+        hide flower_arrangement_3
 
         show lilly cane_displeased_close
         with chchange
@@ -262,7 +300,7 @@ label sh_ch51:
         tay "We had a meeting about today's exam results this morning, and Miss Ikezawa was brought up as well. I volunteered to take the task of having this talk with Miss Ikezawa off Mister Mutou's hands."
         tay "I intend to get in touch with her later today. But... I cannot have this kind of talk with her if she does not trust me. So..."
 
-        show naomi basic_sad_close
+        show naomi basic_concern_close
         show hisao basic_worry_uni_close
         show lilly cane_reminisce_close
         with chchange

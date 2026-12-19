@@ -143,7 +143,7 @@ init 1 python:
 
     ## original character sprites
     sh_sprites("hiroyuki", ["awkward", "bow", "eyebrow", "scold", "serious", "smile", "smileclosed", "speak", "stern", "strained", "thinking", "thinkraised"])
-    sh_sprites("hisao", ["annoy", "bashful", "blush", "emb", "frown", "grin", "neutral", "neutralblush", "pout", "smile", "smileclosed", "speak", "sweet", "worry"], poses=["basic", "cross"], outfits=["uni", "swt", "polo", "bath", "nak"])
+    sh_sprites("hisao", ["annoy", "bashful", "blush", "emb", "frown", "grin", "neutral", "neutralblush", "pout", "shock", "smile", "smileclosed", "speak", "sweet", "worry"], poses=["basic", "cross"], outfits=["uni", "swt", "polo", "bath", "nak"])
     sh_sprites("jun", ["annoyed", "confused", "disturbed", "eyeroll", "happy", "laugh", "pout", "sad", "sadclosed", "serious", "sheepish", "smile", "smileclosed", "smug", "speak", "weaksmile"], poses=["basic", "cast", "raise", "brace", "castraise"])
     sh_sprites("karla", ["angry", "cheerful", "confident", "confused", "displeased", "distant", "laugh", "pissed", "plead", "ponder", "serious", "sheepish", "sheepishclosed", "smile", "smileclosed", "smug", "speak", "troubled", "worried", "wut"], poses=["basic", "cross"], outfits=["", "cas"])
     sh_sprites("miyagi", ["neutral", "resigned", "smile"], poses=["basic", "smoke"])
@@ -190,7 +190,7 @@ init 1 python:
 
     sh_bgs("inverness", ["shore", "street", "pubdoor", "pubback", "pubbilliards", "field", "culloden", "tree"])
     sh_bgs("satou", ["patio", "entrance", "entrance_blur", "grounds", "livingroom", "livingroom_ni", "masterbed_ni", "stairs", "stairs_blur", "guestroom", "kitchen", "kitchen_ni", "bathroom", "bathroom_ni", "bathroom_blur_ni", "study", "study_blur", "changingroom", "guestroom_blur", "guestroom_ni", "guest2"])
-    sh_bgs("school", ["dormcommon", "dormkitchen", "dormnaomi", "examboard", "firstaidclass", "gymext", "gymint_exam", "hallway4", "newspaper", "office", "staircase3", "teacherlounge", "therapist", "therapist_blur1", "therapist_blur2"])
+    sh_bgs("school", ["dormcommon", "dormhanako_empty", "dormkitchen", "dormnaomi", "examboard", "firstaidclass", "gymext", "gymint_exam", "hallway4", "newspaper", "office", "staircase3", "teacherlounge", "therapist", "therapist_blur1", "therapist_blur2"])
     sh_bgs("hok", ["field_ni", "houseext_ni", "bedroom", "newspaper"])
     sh_bgs("arcade", ["airhockey", "fightgame", "shooter", "floor", "crane", "bike"])
     sh_bgs("city", ["coffeeshop", "karokebooth"])
@@ -520,6 +520,10 @@ init 1:
     image hankerchief = sh_vfx("hankerchief")
     image aedunit = sh_vfx("aed")
     image adoptionpapers1 = sh_vfx("adoptionpapers1", boxstrip=False)
+    image flower_arrangement_1 = sh_vfx("flower_arrangement_1", boxstrip=False)
+    image flower_arrangement_2 = sh_vfx("flower_arrangement_2", boxstrip=False)
+    image flower_arrangement_3 = sh_vfx("flower_arrangement_3", boxstrip=False)
+
 
     # logos
     image shlogo quill = f"{sh_path}/logo/logo_quill.png"
